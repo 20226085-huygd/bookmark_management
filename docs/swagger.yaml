@@ -1,0 +1,73 @@
+basePath: /api/v0
+definitions:
+  dto.HealthCheckResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Info'
+      message:
+        type: string
+    type: object
+  dto.Info:
+    properties:
+      instanceId:
+        type: string
+      serviceName:
+        type: string
+    type: object
+host: localhost:{port}
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API for managing bookmarks and generating passwords
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Bookmark Management API
+  version: "1.0"
+paths:
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Get the health status of the service
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.HealthCheckResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Check service health
+      tags:
+      - health
+  /password:
+    get:
+      consumes:
+      - application/json
+      description: Generate a secure random password
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: Generated password
+          schema:
+            type: string
+        "500":
+          description: Internal server error
+          schema:
+            type: string
+      summary: Generate a random password
+      tags:
+      - password
+schemes:
+- http
+swagger: "2.0"

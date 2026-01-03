@@ -39,7 +39,13 @@ func TestPasswordEndpoint(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 
-			app := api.New()
+			cfg := &api.Config{
+				Port:        "8000",
+				ServiceName: "bookmark-management",
+				InstanceID:  "test-instance",
+			}
+			app := api.InitializeAPI(cfg)
+
 			rec := tc.setupTestHTTP(app)
 
 			assert.Equal(t, tc.expectedStatus, rec.Code)
